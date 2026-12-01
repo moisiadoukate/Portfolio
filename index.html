@@ -43,6 +43,11 @@
   .actions a{font-size:14px;font-weight:600;text-decoration:none;color:var(--accent)}
   .actions a:hover{text-decoration:underline}
   .badge{align-self:flex-start;font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:6px}
+  .feature{border-color:var(--accent);padding:28px}
+  .feature h3{font-size:22px}
+  .feature-list{margin:0;padding-left:20px;color:var(--muted);font-size:15px}
+  .feature-list li{margin:2px 0}
+  .demo-note{font-size:13.5px !important;flex:none !important}
   footer{padding:56px 0 40px;color:var(--muted);font-size:14px}
 </style>
 </head>
@@ -59,6 +64,22 @@
   </header>
 
   <main id="projects">
+    <h2>Πτυχιακή εργασία</h2>
+    <p class="section-note">Πανεπιστήμιο Θεσσαλίας, Τμήμα Ψηφιακών Συστημάτων · 2026</p>
+    <article class="card feature">
+      <span class="badge">Full-stack · Πτυχιακή</span>
+      <h3>CargoCon — Πλατφόρμα Αποστολέων &amp; Μεταφορέων Φορτίων</h3>
+      <p>Ανοιχτή ψηφιακή αγορά για τις οδικές εμπορευματικές μεταφορές. Οι αποστολείς δημοσιεύουν φορτία, οι μεταφορείς κάνουν προσφορές, και η μεταφορά ακολουθείται μέχρι την παράδοση. Περιλαμβάνει chat ανά αποστολή, αξιολογήσεις και ειδοποιήσεις. Το backend είναι REST API σε Laravel με 28 endpoints, έλεγχο δικαιωμάτων ανά ρόλο και Sanctum tokens.</p>
+      <ul class="feature-list">
+        <li>Όταν γίνεται αποδοχή μιας προσφοράς, οι υπόλοιπες απορρίπτονται αυτόματα. Ο μεταφορέας βλέπει μόνο τη δική του τιμή</li>
+        <li>Κύκλος μεταφοράς open → assigned → in_transit → delivered, μόνο με έγκυρες μεταβάσεις</li>
+        <li>bcrypt, έλεγχοι ιδιοκτησίας, hashed tokens επαναφοράς κωδικού</li>
+      </ul>
+      <div class="tags"><span class="tag">Laravel 9</span><span class="tag">REST API</span><span class="tag">Sanctum</span><span class="tag">MySQL</span><span class="tag">JavaScript</span></div>
+      <div class="actions"><a href="sites/cargocon/login.html">Δοκίμασε το demo →</a><a href="https://github.com/moisiadoukate/freight-exchange" target="_blank" rel="noopener">Κώδικας</a></div>
+      <p class="demo-note">Στο online demo το API προσομοιώνεται στον browser με δοκιμαστικά δεδομένα. Μπαίνεις με ένα κλικ ως αποστολέας ή ως μεταφορέας.</p>
+    </article>
+
     <h2>Websites για επιχειρήσεις</h2>
     <p class="section-note">Sites που ανοίγουν live.</p>
     <div class="grid">
