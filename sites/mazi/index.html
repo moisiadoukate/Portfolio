@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ΜΑΖΙ — Ποτέ μόνοι</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Mulish:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#f6efe6; --cream-2:#efe5d8; --paper:#fffaf3;
+    --navy:#233651; --navy-2:#1b2a40; --ink:#20303f; --muted:#5e7186; --line:#e7dccd;
+    --coral:#ef8f63; --coral-d:#e0764a; --sage:#7fa98c; --sage-d:#5f8b6f;
+    --sky:#6f9fc7; --rose:#cc6868; --gold:#e6a23c; --violet:#7b6bcf; --plum:#9a6fb0; --teal:#4ea3a3;
+    --shadow:0 18px 48px -20px rgba(35,54,81,.45); --shadow-sm:0 8px 22px -12px rgba(35,54,81,.35);
+    --radius:26px; --fs-base:19px; --tap:64px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;}
+  body{
+    font-family:'Mulish',system-ui,sans-serif; font-size:var(--fs-base); color:var(--ink); line-height:1.5;
+    background:
+      radial-gradient(900px 600px at 12% -5%, #f4ddca 0%, transparent 55%),
+      radial-gradient(900px 600px at 95% 8%, #dfeae0 0%, transparent 55%),
+      radial-gradient(900px 700px at 50% 115%, #e9dcef 0%, transparent 50%),
+      var(--cream);
+    min-height:100dvh; display:flex; align-items:center; justify-content:center; padding:24px;
+  }
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.4;z-index:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");}
+
+  h1,h2,h3,h4,.brand,.screen-title,.tile-name,.big-btn span{font-family:'Fredoka',sans-serif;}
+
+  .device{position:relative;z-index:1;width:430px;max-width:100%;height:900px;max-height:94dvh;
+    background:var(--paper);border-radius:42px;box-shadow:var(--shadow),0 0 0 10px #fff,0 0 0 12px #e3d7c6;
+    overflow:hidden;display:flex;flex-direction:column;}
+  @media (max-width:480px){body{padding:0;}.device{height:100dvh;max-height:none;border-radius:0;box-shadow:none;}}
+
+  body.hc{--paper:#fff;--cream:#fff;--ink:#000;--muted:#33424f;--line:#9aa7b3;--navy:#10243d;}
+  body.hc .card,body.hc .tile,body.hc .group{border-width:2.5px;}
+
+  .topbar{background:linear-gradient(160deg,var(--navy),var(--navy-2));color:#fff;padding:16px 16px 14px;
+    display:flex;align-items:center;gap:10px;flex-shrink:0;}
+  .logo{width:44px;height:44px;flex-shrink:0;}
+  .brand-wrap{flex:1;min-width:0;}
+  .brand{font-size:25px;font-weight:700;letter-spacing:.5px;line-height:1;}
+  .brand small{display:block;font-family:'Mulish';font-weight:600;font-size:12px;letter-spacing:.3px;color:#c9d6e6;margin-top:3px;}
+  .icon-btn{width:46px;height:46px;border-radius:13px;border:none;cursor:pointer;background:rgba(255,255,255,.12);
+    color:#fff;display:grid;place-items:center;font-size:21px;transition:background .2s;flex-shrink:0;}
+  .icon-btn:hover{background:rgba(255,255,255,.22);}
+  .icon-btn .lbl{font-family:'Fredoka';font-weight:700;font-size:18px;}
+
+  .subhead{background:#fff;border-bottom:1.5px solid var(--line);padding:12px 14px;display:flex;align-items:center;gap:12px;flex-shrink:0;}
+  .back{width:48px;height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);
+    cursor:pointer;font-size:24px;color:var(--navy);display:grid;place-items:center;flex-shrink:0;}
+  .subhead-title{font-family:'Fredoka';font-weight:600;font-size:20px;color:var(--navy);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .subhead-sub{font-size:13.5px;color:var(--sage-d);font-weight:700;}
+
+  .stage{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;}
+  .stage::-webkit-scrollbar{width:0;}
+  .screen{display:none;padding:22px 18px 30px;animation:fade .32s ease;}
+  .screen.active{display:flex;flex-direction:column;}
+  @keyframes fade{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+
+  .screen-title{font-size:26px;font-weight:600;color:var(--navy);margin-bottom:3px;}
+  .screen-sub{color:var(--muted);font-size:16px;margin-bottom:18px;font-weight:600;}
+
+  .card{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-sm);margin-bottom:16px;}
+  .card h3{font-size:19px;color:var(--navy);margin-bottom:12px;display:flex;align-items:center;gap:9px;}
+
+  .profile-head{display:flex;gap:15px;align-items:center;margin-bottom:16px;}
+  .avatar{width:82px;height:82px;border-radius:26px;flex-shrink:0;
+    background:linear-gradient(150deg,var(--coral),var(--coral-d));color:#fff;font-family:'Fredoka';font-weight:600;font-size:36px;
+    display:grid;place-items:center;box-shadow:0 10px 22px -10px var(--coral-d);}
+  .pname{font-family:'Fredoka';font-size:24px;font-weight:600;color:var(--navy);line-height:1.15;}
+  .pmeta{color:var(--muted);font-weight:600;font-size:15px;margin-top:3px;}
+  .badge{display:inline-flex;align-items:center;gap:6px;margin-top:8px;background:linear-gradient(120deg,#f7d488,var(--gold));
+    color:#5b3d08;font-family:'Fredoka';font-weight:600;font-size:13.5px;padding:5px 13px;border-radius:999px;}
+  .badge.free{background:var(--cream-2);color:var(--navy);}
+  .tags{display:flex;flex-wrap:wrap;gap:9px;}
+  .tag{background:var(--cream-2);color:var(--navy);font-weight:700;font-size:15px;padding:9px 14px;border-radius:14px;border:1.5px solid var(--line);display:inline-flex;align-items:center;gap:7px;}
+  .tag .x{cursor:pointer;color:var(--rose);font-weight:900;}
+  .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;}
+  .stat{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:13px;text-align:center;}
+  .stat b{display:block;font-family:'Fredoka';font-size:28px;color:var(--coral-d);line-height:1;}
+  .stat span{font-size:13px;color:var(--muted);font-weight:700;}
+
+  .big-btn{width:100%;min-height:var(--tap);border:none;cursor:pointer;border-radius:20px;display:flex;align-items:center;
+    justify-content:center;gap:12px;font-family:'Fredoka';font-weight:600;font-size:20px;color:#fff;padding:16px;margin-bottom:13px;
+    transition:transform .12s,box-shadow .2s;}
+  .big-btn:active{transform:scale(.97);}
+  .big-btn .ic{font-size:25px;}
+  .btn-call{background:linear-gradient(150deg,var(--sage),var(--sage-d));box-shadow:0 12px 26px -12px var(--sage-d);}
+  .btn-video{background:linear-gradient(150deg,var(--sky),#4d7fab);box-shadow:0 12px 26px -12px #4d7fab;}
+  .btn-coral{background:linear-gradient(150deg,var(--coral),var(--coral-d));box-shadow:0 12px 26px -12px var(--coral-d);}
+  .btn-ghost{background:var(--paper);color:var(--navy);border:1.5px solid var(--line);box-shadow:none;}
+
+  .chat{display:flex;align-items:center;gap:13px;padding:14px 0;border-bottom:1.5px solid var(--line);cursor:pointer;}
+  .chat:last-child{border-bottom:none;}
+  .chat-ic{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;font-size:25px;color:#fff;flex-shrink:0;}
+  .chat-body{flex:1;min-width:0;}
+  .chat-body b{font-family:'Fredoka';font-weight:500;font-size:18px;color:var(--navy);}
+  .chat-body p{font-size:14.5px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .dot{width:13px;height:13px;border-radius:50%;background:var(--coral);flex-shrink:0;box-shadow:0 0 0 4px #fce5d8;}
+
+  .tile-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;}
+  .tile{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:16px 12px;text-align:center;cursor:pointer;
+    box-shadow:var(--shadow-sm);transition:transform .14s;}
+  .tile:active{transform:scale(.96);}
+  .tile-ic{width:58px;height:58px;border-radius:20px;margin:0 auto 10px;display:grid;place-items:center;font-size:28px;color:#fff;}
+  .tile-name{font-size:18px;font-weight:500;color:var(--navy);}
+  .tile-members{font-size:13.5px;color:var(--muted);font-weight:700;margin-top:2px;}
+
+  .search{width:100%;min-height:56px;border:1.5px solid var(--line);border-radius:18px;background:#fff;padding:10px 18px;
+    font-family:'Mulish';font-size:17px;color:var(--ink);margin-bottom:16px;}
+  .search:focus{outline:none;border-color:var(--coral);}
+
+  .group{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:17px;margin-bottom:13px;box-shadow:var(--shadow-sm);}
+  .group h4{font-weight:500;font-size:19px;color:var(--navy);}
+  .group .pill{display:inline-block;background:var(--cream-2);color:var(--sage-d);font-weight:800;font-size:13px;padding:4px 11px;border-radius:999px;margin:8px 0;}
+  .group p{font-size:15px;color:var(--muted);font-weight:600;margin-bottom:13px;}
+  .join{width:100%;min-height:54px;border:none;border-radius:15px;cursor:pointer;font-family:'Fredoka';font-weight:500;font-size:18px;
+    color:#fff;background:linear-gradient(150deg,var(--navy),var(--navy-2));transition:transform .12s;}
+  .join:active{transform:scale(.97);}
+  .join.joined{background:linear-gradient(150deg,var(--sage),var(--sage-d));}
+
+  .excursion{display:flex;gap:13px;align-items:center;padding:14px 0;border-bottom:1.5px solid var(--line);cursor:pointer;}
+  .excursion:last-child{border-bottom:none;}
+  .ex-body{flex:1;min-width:0;}
+  .ex-meta{margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+  .ex-count{font-size:13px;color:var(--muted);font-weight:700;}
+  .ex-going{font-size:12.5px;font-weight:800;color:var(--sage-d);background:#e3efe6;padding:2px 10px;border-radius:999px;}
+  .ex-arrow{color:var(--muted);font-size:26px;font-family:'Fredoka';flex-shrink:0;}
+  .ex-date{width:60px;height:60px;border-radius:18px;flex-shrink:0;display:grid;place-content:center;text-align:center;
+    background:linear-gradient(150deg,var(--violet),var(--plum));color:#fff;}
+  .ex-date b{font-family:'Fredoka';font-size:23px;line-height:1;}
+  .ex-date span{font-size:11.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;}
+  .ex-body b{font-family:'Fredoka';font-weight:500;font-size:18px;color:var(--navy);}
+  .ex-body p{font-size:14px;color:var(--muted);font-weight:600;}
+
+  .plan{border-radius:24px;padding:22px;margin-bottom:16px;border:2px solid var(--line);background:#fff;}
+  .plan.pro{background:linear-gradient(165deg,#fff6e8,#fdeccd);border-color:#f1cf8b;position:relative;overflow:hidden;}
+  .plan.pro::after{content:"⭐ Δημοφιλές";position:absolute;top:16px;right:-34px;transform:rotate(40deg);
+    background:var(--gold);color:#5b3d08;font-family:'Fredoka';font-weight:600;font-size:12px;padding:5px 40px;}
+  .plan .ptitle{font-family:'Fredoka';font-weight:600;font-size:22px;color:var(--navy);}
+  .plan .cur{display:inline-block;margin-left:8px;font-family:'Mulish';font-size:13px;font-weight:800;color:var(--sage-d);background:#e3efe6;padding:3px 10px;border-radius:999px;vertical-align:middle;}
+  .price{font-family:'Fredoka';font-weight:700;font-size:44px;color:var(--coral-d);line-height:1;margin:6px 0 2px;}
+  .price small{font-size:16px;color:var(--muted);font-weight:700;}
+  .feat{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-weight:600;font-size:16px;}
+  .feat .ck{color:var(--sage-d);font-weight:900;flex-shrink:0;font-size:18px;}
+
+  .field{margin-bottom:14px;}
+  .field label{display:block;font-family:'Fredoka';font-weight:500;font-size:15.5px;color:var(--navy);margin-bottom:6px;}
+  .field input,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:14px;background:var(--paper);
+    padding:13px 15px;font-family:'Mulish';font-size:17px;color:var(--ink);}
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--coral);}
+  .field textarea{min-height:90px;resize:vertical;}
+  .row2{display:flex;gap:10px;}
+  .row2 .field{flex:1;}
+
+  .set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1.5px solid var(--line);}
+  .set-row:last-child{border-bottom:none;}
+  .set-row .lbl2{font-family:'Fredoka';font-weight:500;font-size:18px;color:var(--navy);}
+  .set-row .desc{font-size:14px;color:var(--muted);font-weight:600;}
+  .seg{display:flex;gap:6px;background:var(--cream-2);padding:5px;border-radius:14px;}
+  .seg button{border:none;background:none;cursor:pointer;font-family:'Fredoka';font-weight:600;font-size:16px;color:var(--muted);
+    padding:9px 12px;border-radius:10px;min-width:44px;}
+  .seg button.on{background:#fff;color:var(--coral-d);box-shadow:var(--shadow-sm);}
+  .toggle{width:64px;height:36px;border-radius:999px;border:none;cursor:pointer;background:var(--line);position:relative;transition:background .2s;flex-shrink:0;}
+  .toggle.on{background:var(--sage);}
+  .toggle::after{content:"";position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:#fff;transition:left .2s;}
+  .toggle.on::after{left:32px;}
+
+  .nav{display:flex;background:#fff;border-top:1.5px solid var(--line);flex-shrink:0;padding:8px 4px calc(8px + env(safe-area-inset-bottom));}
+  .nav button{flex:1;border:none;background:none;cursor:pointer;padding:8px 2px;border-radius:16px;display:flex;flex-direction:column;
+    align-items:center;gap:4px;color:var(--muted);transition:color .2s,background .2s;}
+  .nav button .nic{font-size:24px;line-height:1;}
+  .nav button .nlabel{font-family:'Fredoka';font-weight:500;font-size:12px;}
+  .nav button.active{color:var(--coral-d);background:#fbeee4;}
+
+  .thread{flex:1;display:flex;flex-direction:column;gap:10px;padding:18px 16px;overflow-y:auto;}
+  .thread::-webkit-scrollbar{width:0;}
+  .msg{max-width:78%;padding:12px 16px;border-radius:20px;font-size:17px;font-weight:600;line-height:1.4;}
+  .msg.them{align-self:flex-start;background:#fff;border:1.5px solid var(--line);color:var(--ink);border-bottom-left-radius:6px;}
+  .msg.me{align-self:flex-end;background:linear-gradient(150deg,var(--coral),var(--coral-d));color:#fff;border-bottom-right-radius:6px;}
+  .msg .who{display:block;font-family:'Fredoka';font-size:13px;font-weight:600;color:var(--sage-d);margin-bottom:2px;}
+  .composer{display:flex;gap:9px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1.5px solid var(--line);flex-shrink:0;}
+  .composer input{flex:1;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);padding:13px 18px;font-family:'Mulish';font-size:17px;}
+  .composer input:focus{outline:none;border-color:var(--coral);}
+  .send{width:56px;height:56px;border-radius:50%;border:none;cursor:pointer;background:linear-gradient(150deg,var(--coral),var(--coral-d));
+    color:#fff;font-size:24px;flex-shrink:0;display:grid;place-items:center;}
+  .send:active{transform:scale(.92);}
+
+  .overlay{position:absolute;inset:0;background:rgba(27,42,64,.55);backdrop-filter:blur(3px);z-index:60;display:none;
+    align-items:center;justify-content:center;padding:24px;}
+  .overlay.show{display:flex;animation:fade .25s;}
+  .modal{background:#fff;border-radius:28px;padding:26px 22px;max-width:360px;width:100%;box-shadow:var(--shadow);max-height:88%;overflow-y:auto;}
+  .modal::-webkit-scrollbar{width:0;}
+  .modal h3{font-family:'Fredoka';font-weight:600;font-size:22px;color:var(--navy);margin-bottom:14px;text-align:center;}
+  .modal .close{width:100%;min-height:56px;border:none;border-radius:16px;cursor:pointer;background:var(--rose);color:#fff;
+    font-family:'Fredoka';font-weight:600;font-size:18px;margin-top:6px;}
+
+  .callscreen{position:absolute;inset:0;z-index:70;display:none;flex-direction:column;align-items:center;justify-content:center;
+    background:linear-gradient(165deg,var(--navy),var(--navy-2));color:#fff;text-align:center;padding:30px;}
+  .callscreen.show{display:flex;animation:fade .3s;}
+  .call-av{width:130px;height:130px;border-radius:44px;display:grid;place-items:center;font-size:60px;
+    background:linear-gradient(150deg,var(--coral),var(--coral-d));margin-bottom:22px;position:relative;}
+  .call-av::before,.call-av::after{content:"";position:absolute;inset:-14px;border-radius:50px;border:2px solid rgba(255,255,255,.3);animation:ring 2s infinite;}
+  .call-av::after{animation-delay:1s;}
+  @keyframes ring{0%{transform:scale(1);opacity:.8;}100%{transform:scale(1.35);opacity:0;}}
+  .call-name{font-family:'Fredoka';font-weight:600;font-size:28px;}
+  .call-status{color:#c9d6e6;font-weight:600;margin-top:6px;font-size:17px;}
+  .call-timer{font-family:'Fredoka';font-size:22px;margin-top:18px;letter-spacing:1px;}
+  .call-actions{display:flex;gap:22px;margin-top:40px;}
+  .call-actions button{width:74px;height:74px;border-radius:50%;border:none;cursor:pointer;font-size:30px;color:#fff;display:grid;place-items:center;}
+  .c-mute{background:rgba(255,255,255,.18);}
+  .c-end{background:var(--rose);box-shadow:0 14px 30px -12px var(--rose);}
+
+  .welcome{position:absolute;inset:0;z-index:80;display:none;flex-direction:column;align-items:center;justify-content:center;
+    background:linear-gradient(170deg,var(--navy),var(--navy-2));color:#fff;text-align:center;padding:40px 32px;}
+  .welcome.show{display:flex;}
+  .welcome .wlogo{width:130px;height:130px;margin-bottom:24px;}
+  .welcome h2{font-family:'Fredoka';font-weight:700;font-size:42px;letter-spacing:1px;}
+  .welcome p{font-size:18px;color:#cfdbe9;font-weight:600;margin:10px 0 34px;max-width:300px;line-height:1.55;}
+  .welcome .start{min-height:64px;padding:0 40px;border:none;border-radius:20px;cursor:pointer;
+    background:linear-gradient(150deg,var(--coral),var(--coral-d));color:#fff;font-family:'Fredoka';font-weight:600;font-size:22px;
+    box-shadow:0 16px 34px -14px var(--coral-d);}
+
+  .toast{position:absolute;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);z-index:90;background:var(--navy);
+    color:#fff;font-family:'Fredoka';font-weight:500;font-size:16px;padding:13px 22px;border-radius:999px;opacity:0;pointer-events:none;
+    transition:opacity .3s,transform .3s;box-shadow:var(--shadow);white-space:nowrap;max-width:90%;}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  .section-label{font-family:'Fredoka';font-weight:500;font-size:18px;color:var(--navy);margin:4px 2px 12px;}
+  .create{position:absolute;inset:0;z-index:85;display:none;flex-direction:column;background:var(--paper);}
+  .create.show{display:flex;animation:fade .3s;}
+  .create-head{background:linear-gradient(160deg,var(--navy),var(--navy-2));color:#fff;padding:18px 18px 16px;display:flex;align-items:center;gap:12px;flex-shrink:0;}
+  .create-head .back{background:rgba(255,255,255,.16);border-color:transparent;color:#fff;}
+  .create-head h2{font-family:'Fredoka';font-weight:600;font-size:22px;}
+  .create-body{flex:1;overflow-y:auto;padding:22px 18px 16px;}
+  .create-body::-webkit-scrollbar{width:0;}
+  .create-foot{padding:14px 18px calc(14px + env(safe-area-inset-bottom));border-top:1.5px solid var(--line);background:#fff;flex-shrink:0;}
+  .create-av{width:90px;height:90px;border-radius:28px;display:grid;place-items:center;color:#fff;font-family:'Fredoka';font-weight:600;font-size:40px;margin:0 auto 14px;background:linear-gradient(150deg,var(--coral),var(--coral-d));box-shadow:0 10px 22px -10px var(--coral-d);}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;}
+  .chip{background:var(--cream-2);color:var(--navy);font-weight:700;font-size:15px;padding:10px 15px;border-radius:14px;border:1.5px solid var(--line);cursor:pointer;transition:all .15s;}
+  .chip.sel{background:linear-gradient(150deg,var(--coral),var(--coral-d));color:#fff;border-color:transparent;}
+  .swatches{display:flex;gap:12px;flex-wrap:wrap;}
+  .sw{width:52px;height:52px;border-radius:16px;cursor:pointer;border:3px solid transparent;transition:border-color .15s;}
+  .sw.sel{border-color:var(--navy);}
+
+  .hide{display:none !important;}
+</style>
+</head>
+<body>
+<div class="device">
+
+  <!-- WELCOME -->
+  <div class="welcome" id="welcome">
+    <svg class="wlogo" viewBox="0 0 100 100" aria-hidden="true">
+      <g transform="translate(50,50)"><g id="wpetals"></g></g>
+      <circle cx="50" cy="50" r="16" fill="#fff" stroke="#7b6bcf" stroke-width="3.5"/>
+      <path d="M50 56 C45 50 41 47 41 43 C41 40 43.5 38.5 46 39 C48 39.4 49.3 41 50 42 C50.7 41 52 39.4 54 39 C56.5 38.5 59 40 59 43 C59 47 55 50 50 56 Z" fill="#ef8f63"/>
+    </svg>
+    <h2>ΜΑΖΙ</h2>
+    <p>Ένας ζεστός ψηφιακός χώρος για να βρείτε παρέα, να μιλήσετε και να μην είστε ποτέ μόνοι.</p>
+    <button class="start" onclick="openCreate()">✏️ Δημιουργία προφίλ</button>
+    <button class="start" style="margin-top:14px;background:rgba(255,255,255,.12);box-shadow:none;" onclick="loadDemo()">👀 Δείτε ένα παράδειγμα</button>
+  </div>
+
+  <!-- CREATE PROFILE -->
+  <div class="create" id="create">
+    <div class="create-head">
+      <button class="back" onclick="cancelCreate()">‹</button>
+      <h2>Δημιουργία προφίλ</h2>
+    </div>
+    <div class="create-body">
+      <div class="create-av" id="cAv">?</div>
+      <div class="field"><label>Πώς σας λένε; *</label><input id="cName" placeholder="Το όνομά σας" oninput="updateCAv()"></div>
+      <div class="row2">
+        <div class="field"><label>Ηλικία</label><input id="cAge" placeholder="π.χ. 68" inputmode="numeric"></div>
+        <div class="field"><label>Πόλη</label><input id="cCity" placeholder="π.χ. Αθήνα"></div>
+      </div>
+      <div class="field"><label>Λίγα λόγια για εσάς</label><textarea id="cAbout" placeholder="π.χ. Μου αρέσει η μαγειρική και η παρέα…"></textarea></div>
+      <div class="section-label" style="margin:18px 2px 10px;">Διαλέξτε χρώμα</div>
+      <div class="swatches" id="createColors"></div>
+      <div class="section-label" style="margin:20px 2px 10px;">Τα ενδιαφέροντά σας</div>
+      <div class="chips" id="createChips"></div>
+    </div>
+    <div class="create-foot">
+      <button class="big-btn btn-coral" style="margin:0;" onclick="submitCreate()"><span class="ic">✓</span><span>Δημιουργία προφίλ</span></button>
+    </div>
+  </div>
+
+  <!-- TOP BAR -->
+  <header class="topbar" id="topbar">
+    <svg class="logo" viewBox="0 0 100 100" aria-hidden="true">
+      <g transform="translate(50,50)"><g id="petals"></g></g>
+      <circle cx="50" cy="50" r="16" fill="#fff" stroke="#7b6bcf" stroke-width="3.5"/>
+      <path d="M50 56 C45 50 41 47 41 43 C41 40 43.5 38.5 46 39 C48 39.4 49.3 41 50 42 C50.7 41 52 39.4 54 39 C56.5 38.5 59 40 59 43 C59 47 55 50 50 56 Z" fill="#ef8f63"/>
+    </svg>
+    <div class="brand-wrap"><div class="brand">ΜΑΖΙ <small>Συνδεθείτε · Μοιραστείτε · Εξερευνήστε</small></div></div>
+    <button class="icon-btn" title="Μέγεθος γραμμάτων" onclick="cycleFont()"><span class="lbl">A+</span></button>
+    <button class="icon-btn" title="Ρυθμίσεις" onclick="go('settings')">⚙️</button>
+  </header>
+
+  <!-- SUB HEADER (back) -->
+  <div class="subhead hide" id="subhead">
+    <button class="back" onclick="back()">‹</button>
+    <div style="min-width:0;"><div class="subhead-title" id="subTitle"></div><div class="subhead-sub" id="subSub"></div></div>
+  </div>
+
+  <!-- STAGE -->
+  <main class="stage" id="stage">
+
+    <!-- PROFILE -->
+    <section class="screen active" id="s-profile">
+      <div class="profile-head">
+        <div class="avatar" id="pAvatar">Μ</div>
+        <div>
+          <div class="pname" id="pName">Μαρία Παπαδοπούλου</div>
+          <div class="pmeta" id="pMeta">📍 Αθήνα · 68 ετών</div>
+          <div id="pBadge" class="badge free">Δωρεάν λογαριασμός</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>💛 Σχετικά με εμένα</h3>
+        <p id="pAbout" style="font-size:17px;color:#3c4d5e;font-weight:600;"></p>
+        <div class="section-label" style="margin:16px 2px 10px;">Τα ενδιαφέροντά μου</div>
+        <div class="tags" id="pTags"></div>
+        <button class="big-btn btn-ghost" style="margin:16px 0 0;" onclick="openEdit()"><span class="ic">✏️</span><span>Επεξεργασία προφίλ</span></button>
+      </div>
+
+      <div class="card">
+        <h3>📊 Η δραστηριότητά μου</h3>
+        <div class="stat-grid">
+          <div class="stat"><b id="stG">8</b><span>Ομάδες</span></div>
+          <div class="stat"><b>23</b><span>Φίλοι</span></div>
+          <div class="stat"><b>342</b><span>Μηνύματα</span></div>
+          <div class="stat"><b>47</b><span>Συναντήσεις</span></div>
+        </div>
+      </div>
+
+      <button class="big-btn btn-coral" onclick="go('communities')"><span class="ic">🔎</span><span>Βρείτε νέα παρέα</span></button>
+    </section>
+
+    <!-- COMMUNICATION -->
+    <section class="screen" id="s-talk">
+      <div class="screen-title">Επικοινωνία</div>
+      <div class="screen-sub">Μιλήστε με ένα άγγιγμα</div>
+      <button class="big-btn btn-call" onclick="startCall('🎙️','Φίλη Ελένη','Φωνητική κλήση')"><span class="ic">🎙️</span><span>Φωνητική Κλήση</span></button>
+      <button class="big-btn btn-video" onclick="startCall('📹','Φίλη Ελένη','Βιντεοκλήση')"><span class="ic">📹</span><span>Βιντεοκλήση</span></button>
+      <div class="card" style="margin-top:6px;">
+        <h3>💬 Οι Συνομιλίες μου</h3>
+        <div id="chatList"></div>
+      </div>
+    </section>
+
+    <!-- CHAT THREAD -->
+    <section class="screen" id="s-chat" style="padding:0;flex:1;">
+      <div class="thread" id="thread"></div>
+      <div class="composer">
+        <input id="msgInput" placeholder="Γράψτε μήνυμα…" onkeydown="if(event.key==='Enter')sendMsg()">
+        <button class="send" onclick="sendMsg()" title="Αποστολή">➤</button>
+      </div>
+    </section>
+
+    <!-- COMMUNITIES -->
+    <section class="screen" id="s-communities">
+      <div class="screen-title">Βρείτε την Κοινότητά σας</div>
+      <div class="screen-sub">Συνδεθείτε με όσους μοιράζονται τα πάθη σας</div>
+      <input class="search" id="commSearch" placeholder="🔎 Αναζήτηση χόμπι…" oninput="renderTiles()">
+      <div class="tile-grid" id="tileGrid"></div>
+    </section>
+
+    <!-- GROUPS -->
+    <section class="screen" id="s-groups"><div id="groupList"></div></section>
+
+    <!-- EXCURSIONS -->
+    <section class="screen" id="s-out">
+      <div class="screen-title">Εκδρομές</div>
+      <div class="screen-sub">Βγείτε έξω με την παρέα σας</div>
+      <button class="big-btn btn-coral" onclick="openNewExcursion()"><span class="ic">➕</span><span>Δημιουργία Νέας Εξόδου</span></button>
+      <div class="card"><h3>📅 Επερχόμενες Εκδρομές</h3><div id="exList"></div></div>
+    </section>
+
+    <!-- PREMIUM -->
+    <section class="screen" id="s-premium">
+      <div class="screen-title">Το Πλάνο σας</div>
+      <div class="screen-sub">Δωρεάν για πάντα — αναβαθμίστε αν θέλετε κάτι παραπάνω</div>
+      <div class="plan"><div class="ptitle">Δωρεάν <span class="cur hide" id="curFree">Τρέχον</span></div>
+        <div class="price">0€ <small>για πάντα</small></div>
+        <div class="feat"><span class="ck">✓</span><span>Συμμετοχή σε έως 5 ομαδικές συνομιλίες</span></div>
+        <div class="feat"><span class="ck">✓</span><span>Πρόσβαση σε 3 ομάδες χόμπι</span></div>
+        <div class="feat"><span class="ck">✓</span><span>Φωνητικές &amp; βιντεοκλήσεις</span></div>
+        <div class="feat"><span class="ck">✓</span><span>Συμμετοχή σε 2 εκδρομές τον μήνα</span></div>
+      </div>
+      <div class="plan pro"><div class="ptitle">Premium <span class="cur hide" id="curPro">Τρέχον</span></div>
+        <div class="price">9,99€ <small>τον μήνα</small></div>
+        <div class="feat"><span class="ck">✓</span><span>Απεριόριστες ομαδικές συνομιλίες</span></div>
+        <div class="feat"><span class="ck">✓</span><span>Πρόσβαση σε ΟΛΕΣ τις ομάδες χόμπι</span></div>
+        <div class="feat"><span class="ck">✓</span><span>Καλύτερη ποιότητα βιντεοκλήσεων</span></div>
+        <div class="feat"><span class="ck">✓</span><span>Απεριόριστες εκδρομές — χωρίς διαφημίσεις</span></div>
+        <button class="big-btn btn-coral" id="proBtn" style="margin-top:18px;" onclick="togglePremium()"><span class="ic">⭐</span><span>Αναβάθμιση σε Premium</span></button>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="screen" id="s-settings">
+      <div class="card">
+        <h3>⚙️ Ρυθμίσεις</h3>
+        <div class="set-row">
+          <div><div class="lbl2">Μέγεθος γραμμάτων</div><div class="desc">Κάντε τα κείμενα μεγαλύτερα</div></div>
+          <div class="seg" id="fontSeg">
+            <button data-s="1" onclick="setFont(1)">A</button>
+            <button data-s="1.15" onclick="setFont(1.15)">A+</button>
+            <button data-s="1.32" onclick="setFont(1.32)">A++</button>
+          </div>
+        </div>
+        <div class="set-row">
+          <div><div class="lbl2">Υψηλή αντίθεση</div><div class="desc">Πιο έντονα χρώματα &amp; περιγράμματα</div></div>
+          <button class="toggle" id="hcToggle" onclick="toggleContrast()"></button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>🤝 Χρειάζεστε βοήθεια;</h3>
+        <p style="font-size:16px;color:#3c4d5e;font-weight:600;margin-bottom:14px;">Είμαστε εδώ για εσάς. Πατήστε για να σας καθοδηγήσει ένα μέλος της ομάδας μας.</p>
+        <button class="big-btn btn-call" style="margin:0;" onclick="startCall('☎️','Υποστήριξη ΜΑΖΙ','Σύνδεση με βοηθό')"><span class="ic">☎️</span><span>Κλήση Υποστήριξης</span></button>
+      </div>
+      <button class="big-btn btn-ghost" onclick="openCreate()"><span class="ic">➕</span><span>Δημιουργία νέου προφίλ</span></button>
+      <button class="big-btn btn-ghost" onclick="resetApp()"><span class="ic">↺</span><span>Επαναφορά δεδομένων</span></button>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM NAV -->
+  <nav class="nav" id="nav">
+    <button data-screen="profile" class="active" onclick="go('profile')"><span class="nic">👤</span><span class="nlabel">Προφίλ</span></button>
+    <button data-screen="talk" onclick="go('talk')"><span class="nic">💬</span><span class="nlabel">Επικοινωνία</span></button>
+    <button data-screen="communities" onclick="go('communities')"><span class="nic">🤝</span><span class="nlabel">Κοινότητες</span></button>
+    <button data-screen="out" onclick="go('out')"><span class="nic">🗺️</span><span class="nlabel">Εκδρομές</span></button>
+    <button data-screen="premium" onclick="go('premium')"><span class="nic">⭐</span><span class="nlabel">Premium</span></button>
+  </nav>
+
+  <!-- CALL SCREEN -->
+  <div class="callscreen" id="callscreen">
+    <div class="call-av" id="callAv">🎙️</div>
+    <div class="call-name" id="callName">Φίλη Ελένη</div>
+    <div class="call-status" id="callStatus">Σύνδεση…</div>
+    <div class="call-timer" id="callTimer"></div>
+    <div class="call-actions">
+      <button class="c-mute" title="Σίγαση">🔇</button>
+      <button class="c-end" onclick="endCall()" title="Τερματισμός">📞</button>
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div class="overlay" id="overlay"><div class="modal" id="modalBox"></div></div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+</div>
+
+<script>
+/* ============ safe persistence ============ */
+const store={ d:{},
+  load(){ try{ this.d=JSON.parse(localStorage.getItem('mazi')||'{}'); }catch(e){ this.d={}; } },
+  save(){ try{ localStorage.setItem('mazi',JSON.stringify(this.d)); }catch(e){} },
+  get(k,def){ return (k in this.d)? this.d[k] : def; },
+  set(k,v){ this.d[k]=v; this.save(); }
+};
+store.load();
+
+/* ============ logos ============ */
+function buildPetals(id){
+  const colors=['#5f8b6f','#7fa98c','#cc6868','#6f9fc7','#e0a86b','#9a6fb0','#4ea3a3','#cc6868'];
+  let s='';
+  for(let i=0;i<8;i++){const a=i*45;
+    s+=`<g transform="rotate(${a})"><path d="M0 -10 C 12 -34, 30 -30, 30 -12 C 30 -2, 22 4, 12 4 C 4 4, 0 -2, 0 -10 Z" fill="${colors[i]}"/><circle cx="18" cy="-20" r="6.5" fill="#fff"/></g>`;}
+  document.getElementById(id).innerHTML=s;
+}
+buildPetals('petals'); buildPetals('wpetals');
+
+/* ============ profile ============ */
+const defProfile={name:'Μαρία Παπαδοπούλου',age:'68',city:'Αθήνα',
+  about:'Μου αρέσει να συναντώ νέους φίλους, να μαγειρεύω παραδοσιακές συνταγές και να μοιράζομαι ιστορίες. Ψάχνω παρέα για έναν καφέ και μια κουβέντα!',
+  tags:['🍳 Μαγειρική','✈️ Ταξίδια','📖 Ανάγνωση','🌿 Κηπουρική']};
+let profile=Object.assign({},defProfile,store.get('profile',{}));
+
+function renderProfile(){
+  document.getElementById('pName').textContent=profile.name;
+  document.getElementById('pAvatar').textContent=(profile.name.trim()[0]||'Μ').toUpperCase();
+  document.getElementById('pAvatar').style.background = profile.avatarColor ? ('linear-gradient(150deg,'+profile.avatarColor+')') : '';
+  document.getElementById('pMeta').textContent=`📍 ${profile.city} · ${profile.age} ετών`;
+  document.getElementById('pAbout').textContent=profile.about;
+  const isPro=store.get('premium',false);
+  const b=document.getElementById('pBadge');
+  b.textContent=isPro?'⭐ Μέλος Premium':'Δωρεάν λογαριασμός';
+  b.className='badge'+(isPro?'':' free');
+  document.getElementById('pTags').innerHTML=profile.tags.map((t,i)=>
+    `<span class="tag">${esc(t)}<span class="x" onclick="removeTag(${i})">×</span></span>`).join('')
+    +`<span class="tag" style="cursor:pointer;color:var(--coral-d);" onclick="addTag()">+ Προσθήκη</span>`;
+}
+function removeTag(i){ profile.tags.splice(i,1); store.set('profile',profile); renderProfile(); }
+function addTag(){
+  modal(`<h3>Νέο ενδιαφέρον</h3>
+    <div class="field"><input id="newTag" placeholder="π.χ. 🎵 Μουσική"></div>
+    <button class="big-btn btn-coral" style="margin:0;" onclick="saveTag()"><span>Προσθήκη</span></button>
+    <button class="close" onclick="closeModal()">Άκυρο</button>`);
+  setTimeout(()=>{var n=document.getElementById('newTag'); if(n)n.focus();},50);
+}
+function saveTag(){ const v=document.getElementById('newTag').value.trim(); if(v){profile.tags.push(v);store.set('profile',profile);renderProfile();} closeModal(); }
+function openEdit(){
+  modal(`<h3>Επεξεργασία προφίλ</h3>
+    <div class="field"><label>Όνομα</label><input id="eName" value="${esc(profile.name)}"></div>
+    <div class="row2"><div class="field"><label>Ηλικία</label><input id="eAge" value="${esc(profile.age)}"></div>
+      <div class="field"><label>Πόλη</label><input id="eCity" value="${esc(profile.city)}"></div></div>
+    <div class="field"><label>Σχετικά με εμένα</label><textarea id="eAbout">${esc(profile.about)}</textarea></div>
+    <button class="big-btn btn-coral" style="margin:0;" onclick="saveProfile()"><span>💾 Αποθήκευση</span></button>
+    <button class="close" onclick="closeModal()">Άκυρο</button>`);
+}
+function saveProfile(){
+  profile.name=document.getElementById('eName').value.trim()||profile.name;
+  profile.age=document.getElementById('eAge').value.trim()||profile.age;
+  profile.city=document.getElementById('eCity').value.trim()||profile.city;
+  profile.about=document.getElementById('eAbout').value.trim()||profile.about;
+  store.set('profile',profile); renderProfile(); closeModal(); toast('Το προφίλ αποθηκεύτηκε ✓');
+}
+
+/* ============ communities ============ */
+const tiles=[
+  {n:'Μαγειρική',m:146,e:'🍳',c:'#e0a86b,#c98a45'},{n:'Ραπτική',m:89,e:'🧵',c:'#cc6868,#a84e4e'},
+  {n:'Ταξίδια',m:203,e:'✈️',c:'#6f9fc7,#4d7fab'},{n:'Φωτογραφία',m:112,e:'📷',c:'#7b6bcf,#5e4fb0'},
+  {n:'Ανάγνωση',m:178,e:'📖',c:'#7fa98c,#5f8b6f'},{n:'Μουσική',m:134,e:'🎵',c:'#4ea3a3,#2f8585'},
+  {n:'Κηπουρική',m:97,e:'🌿',c:'#8fb06a,#6e9148'},{n:'Τέχνη',m:64,e:'🎨',c:'#ef8f63,#e0764a'}
+];
+function renderTiles(){
+  const q=(document.getElementById('commSearch').value||'').toLowerCase();
+  const list=tiles.filter(t=>t.n.toLowerCase().includes(q));
+  const g=document.getElementById('tileGrid');
+  g.innerHTML = list.length? list.map(t=>`
+    <div class="tile" onclick="openGroups('${t.n}','${t.e}')">
+      <div class="tile-ic" style="background:linear-gradient(150deg,${t.c})">${t.e}</div>
+      <div class="tile-name">${t.n}</div><div class="tile-members">${t.m} μέλη</div></div>`).join('')
+    : `<p style="grid-column:1/-1;color:var(--muted);font-weight:600;text-align:center;padding:20px;">Δεν βρέθηκε χόμπι 🙁</p>`;
+}
+
+/* ============ groups ============ */
+const groups={
+  'Μαγειρική':[{t:'Μοιρασμός Παραδοσιακών Συνταγών',p:'234 μέλη',d:'Μοιραστείτε τις αγαπημένες σας οικογενειακές συνταγές.'},
+               {t:'Γλυκά της Γιαγιάς',p:'151 μέλη',d:'Παραδοσιακά γλυκά και μυστικά ζαχαροπλαστικής.'}],
+  'Ταξίδια':[{t:'Λέσχη Ταξιδιωτών του Κόσμου',p:'412 μέλη',d:'Ιστορίες ταξιδιών και σχεδιασμός εκδρομών.'},
+             {t:'Εξορμήσεις στην Ελλάδα',p:'188 μέλη',d:'Ανακαλύψτε όμορφα μέρη κοντά σας.'}],
+  '_def':[{t:'Καλωσόρισμα Νέων Μελών',p:'96 μέλη',d:'Γνωριστείτε με την παρέα και πείτε ένα γεια!'},
+          {t:'Καθημερινή Κουβέντα',p:'130 μέλη',d:'Μια ομάδα για χαλαρή, καθημερινή συζήτηση.'}]
+};
+function openGroups(name,emoji){
+  const list=groups[name]||groups['_def'];
+  document.getElementById('groupList').innerHTML=list.map(g=>{
+    const joined=store.get('joined',{})[g.t];
+    return `<div class="group"><h4>${g.t}</h4><span class="pill">${emoji} ${name} · ${g.p}</span>
+      <p>${g.d}</p>
+      <button class="join ${joined?'joined':''}" onclick="toggleJoin(this,'${esc(g.t)}')">${joined?'✓ Είστε μέλος':'Εγγραφή στην Ομάδα'}</button></div>`;
+  }).join('');
+  go('groups',{title:name+' — Ομάδες',sub:'Διαλέξτε μια ομάδα'});
+}
+function toggleJoin(btn,name){
+  const j=store.get('joined',{}); j[name]=!j[name]; store.set('joined',j);
+  const on=j[name]; btn.classList.toggle('joined',on); btn.textContent=on?'✓ Είστε μέλος':'Εγγραφή στην Ομάδα';
+  toast(on?'Γίνατε μέλος! 🎉':'Αποχωρήσατε από την ομάδα');
+}
+
+/* ============ chat ============ */
+const chatsMeta={
+  coffee:{title:'Φίλοι του Πρωινού Καφέ',ic:'☕',c:'#e0a86b,#c98a45'},
+  book:{title:'Λέσχη Βιβλίου',ic:'📚',c:'#7b6bcf,#5e4fb0'},
+  garden:{title:'Λάτρεις της Κηπουρικής',ic:'🌷',c:'#7fa98c,#5f8b6f'}
+};
+const seedMsgs={
+  coffee:[{w:'Γιώργος',t:'Καλημέρα σε όλους! ☀️',me:false},{w:'Σοφία',t:'Καλημέρα! Πίνετε καφέ;',me:false}],
+  book:[{w:'Νίκος',t:'Τι σας φάνηκε το κεφάλαιο 5;',me:false}],
+  garden:[{w:'Ελένη',t:'Οι ντομάτες μου είναι έτοιμες! 🍅',me:false}]
+};
+const replies=['Τι όμορφα! 😊','Συμφωνώ απόλυτα.','Ωραία ιδέα, να το κανονίσουμε!','Χαίρομαι που σε ακούω!','Πες μας περισσότερα 🙂'];
+let currentChat=null;
+function renderChatList(){
+  document.getElementById('chatList').innerHTML=Object.keys(chatsMeta).map(id=>{
+    const m=chatsMeta[id]; const msgs=getMsgs(id); const last=msgs[msgs.length-1];
+    return `<div class="chat" onclick="openChat('${id}')">
+      <div class="chat-ic" style="background:linear-gradient(150deg,${m.c})">${m.ic}</div>
+      <div class="chat-body"><b>${m.title}</b><p>${last?esc(last.t):'Ξεκινήστε τη συζήτηση'}</p></div></div>`;
+  }).join('');
+}
+function getMsgs(id){ const all=store.get('msgs',{}); return all[id]||seedMsgs[id]||[]; }
+function setMsgs(id,arr){ const all=store.get('msgs',{}); all[id]=arr; store.set('msgs',all); }
+function openChat(id){
+  currentChat=id; const m=chatsMeta[id];
+  renderThread();
+  go('chat',{title:m.title,sub:'Ομαδική συνομιλία'});
+}
+function renderThread(){
+  const msgs=getMsgs(currentChat);
+  document.getElementById('thread').innerHTML=msgs.map(x=>
+    `<div class="msg ${x.me?'me':'them'}">${x.me?'':`<span class="who">${esc(x.w)}</span>`}${esc(x.t)}</div>`).join('');
+  const th=document.getElementById('thread'); th.scrollTop=th.scrollHeight;
+}
+function sendMsg(){
+  const inp=document.getElementById('msgInput'); const v=inp.value.trim(); if(!v||!currentChat)return;
+  const msgs=getMsgs(currentChat); msgs.push({w:'Εγώ',t:v,me:true}); setMsgs(currentChat,msgs);
+  inp.value=''; renderThread(); renderChatList();
+  setTimeout(()=>{ const r=replies[Math.floor(Math.random()*replies.length)];
+    const names=['Γιώργος','Σοφία','Ελένη','Νίκος']; const arr=getMsgs(currentChat);
+    arr.push({w:names[Math.floor(Math.random()*names.length)],t:r,me:false}); setMsgs(currentChat,arr);
+    if(currentScreen==='chat')renderThread(); renderChatList();
+  },1300);
+}
+
+/* ============ excursions ============ */
+const months=['Ιαν','Φεβ','Μαρ','Απρ','Μάι','Ιουν','Ιουλ','Αυγ','Σεπ','Οκτ','Νοε','Δεκ'];
+const seedEx=[
+  {id:'s1',d:'14',mo:'Ιουν',t:'Επίσκεψη στο Μουσείο',s:'Τοπικό Μουσείο Τέχνης · 10:00',base:12,
+    desc:'Μια χαλαρή ξενάγηση στη μόνιμη συλλογή και καφές με την παρέα αμέσως μετά.',
+    loc:'Σημείο συνάντησης: είσοδος μουσείου, 09:45'},
+  {id:'s2',d:'20',mo:'Ιουν',t:'Περίπατος στο Πάρκο',s:'Εθνικός Κήπος · 09:30',base:8,
+    desc:'Πρωινός περίπατος με αργό ρυθμό, στάσεις στα παγκάκια και κουβέντα στη φύση.',
+    loc:'Σημείο συνάντησης: κεντρική πύλη, 09:30'},
+  {id:'s3',d:'27',mo:'Ιουν',t:'Καφές & Συζήτηση',s:'Πλατεία γειτονιάς · 17:00',base:15,
+    desc:'Απογευματινός καφές για νέες γνωριμίες και ευχάριστη παρέα.',
+    loc:'Σημείο συνάντησης: καφενείο της πλατείας'}
+];
+function allExcursions(){ return store.get('excursions',[]).concat(seedEx); }
+function renderEx(){
+  const going=store.get('joinedEx',{});
+  document.getElementById('exList').innerHTML=allExcursions().map(e=>{
+    const isGoing=!!going[e.id];
+    const count=(e.base||1)+(isGoing?1:0);
+    return `<div class="excursion" onclick="openExcursion('${e.id}')">
+      <div class="ex-date"><b>${esc(e.d)}</b><span>${esc(e.mo)}</span></div>
+      <div class="ex-body"><b>${esc(e.t)}</b><p>${esc(e.s)}</p>
+        <div class="ex-meta">${isGoing?'<span class="ex-going">✓ Θα πάτε</span>':''}<span class="ex-count">👥 ${count} άτομα</span></div></div>
+      <span class="ex-arrow">›</span></div>`;
+  }).join('');
+}
+function openExcursion(id){
+  const e=allExcursions().find(x=>x.id===id); if(!e)return; renderExModal(e);
+}
+function renderExModal(e){
+  const isGoing=!!store.get('joinedEx',{})[e.id];
+  const count=(e.base||1)+(isGoing?1:0);
+  modal(`<h3>${esc(e.t)}</h3>
+    <div style="text-align:center;color:var(--coral-d);font-family:'Fredoka';font-weight:600;font-size:17px;margin:-6px 0 14px;">📅 ${esc(e.d)} ${esc(e.mo)} · ${esc(e.s)}</div>
+    <p style="font-weight:600;color:#3c4d5e;margin-bottom:14px;text-align:center;">${esc(e.desc||'Θα ανακοινωθούν περισσότερες λεπτομέρειες σύντομα.')}</p>
+    ${e.loc?`<div style="background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:700;font-size:15px;color:var(--navy);margin-bottom:10px;">📍 ${esc(e.loc)}</div>`:''}
+    <div style="background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:700;font-size:15px;color:var(--navy);margin-bottom:6px;">👥 ${count} άτομα θα συμμετάσχουν</div>
+    <button class="big-btn ${isGoing?'btn-call':'btn-coral'}" style="margin:14px 0 0;" onclick="toggleEx('${e.id}')">
+      <span class="ic">${isGoing?'✓':'➕'}</span><span>${isGoing?'Θα παρακολουθήσετε':'Δηλώστε Συμμετοχή'}</span></button>
+    <button class="close" onclick="closeModal()">Κλείσιμο</button>`);
+}
+function toggleEx(id){
+  const g=store.get('joinedEx',{}); g[id]=!g[id]; store.set('joinedEx',g);
+  const e=allExcursions().find(x=>x.id===id);
+  renderEx(); if(e)renderExModal(e); toast(g[id]?'Δηλώσατε συμμετοχή! 🎉':'Ακυρώσατε τη συμμετοχή');
+}
+function openNewExcursion(){
+  modal(`<h3>Νέα Εκδρομή</h3>
+    <div class="field"><label>Τίτλος</label><input id="exT" placeholder="π.χ. Βόλτα στη θάλασσα"></div>
+    <div class="field"><label>Τόπος &amp; ώρα</label><input id="exP" placeholder="π.χ. Παραλία · 11:00"></div>
+    <div class="field"><label>Ημερομηνία</label><input id="exD" type="date"></div>
+    <div class="field"><label>Περιγραφή (προαιρετικό)</label><textarea id="exDesc" placeholder="Τι θα κάνετε σε αυτή την εκδρομή;"></textarea></div>
+    <button class="big-btn btn-coral" style="margin:0;" onclick="saveEx()"><span>➕ Δημιουργία</span></button>
+    <button class="close" onclick="closeModal()">Άκυρο</button>`);
+}
+function saveEx(){
+  const t=document.getElementById('exT').value.trim();
+  const p=document.getElementById('exP').value.trim()||'Θα ανακοινωθεί';
+  const dv=document.getElementById('exD').value;
+  const desc=document.getElementById('exDesc').value.trim()||'Εκδρομή που δημιουργήσατε εσείς.';
+  if(!t){toast('Γράψτε έναν τίτλο');return;}
+  let d='--',mo='';
+  if(dv){const dt=new Date(dv);d=String(dt.getDate());mo=months[dt.getMonth()];}
+  const id='u'+Date.now();
+  const mine=store.get('excursions',[]); mine.unshift({id,d,mo,t,s:p,desc,base:1,loc:''}); store.set('excursions',mine);
+  const g=store.get('joinedEx',{}); g[id]=true; store.set('joinedEx',g);
+  renderEx(); closeModal(); toast('Η εκδρομή δημιουργήθηκε — συμμετέχετε ήδη! 🎉');
+}
+
+/* ============ premium ============ */
+function renderPremium(){
+  const pro=store.get('premium',false);
+  document.getElementById('curFree').classList.toggle('hide',pro);
+  document.getElementById('curPro').classList.toggle('hide',!pro);
+  const btn=document.getElementById('proBtn');
+  btn.querySelector('span:last-child').textContent=pro?'Υποβάθμιση σε Δωρεάν':'Αναβάθμιση σε Premium';
+  btn.querySelector('.ic').textContent=pro?'↩️':'⭐';
+}
+function togglePremium(){ const pro=!store.get('premium',false); store.set('premium',pro);
+  renderPremium(); renderProfile(); toast(pro?'Καλωσήρθατε στο Premium! ⭐':'Επιστρέψατε στο δωρεάν πλάνο'); }
+
+/* ============ calls ============ */
+let callT=null;
+function startCall(icon,name,type){
+  document.getElementById('callAv').textContent=icon;
+  document.getElementById('callName').textContent=name;
+  document.getElementById('callStatus').textContent=type+' · Σύνδεση…';
+  document.getElementById('callscreen').classList.add('show');
+  let s=0; document.getElementById('callTimer').textContent='';
+  setTimeout(()=>{var el=document.getElementById('callStatus'); if(el)el.textContent=type+' · Σε εξέλιξη';},1500);
+  clearInterval(callT);
+  callT=setInterval(()=>{s++;const m=String(Math.floor(s/60)).padStart(2,'0');const ss=String(s%60).padStart(2,'0');
+    document.getElementById('callTimer').textContent=m+':'+ss;},1000);
+}
+function endCall(){ clearInterval(callT); document.getElementById('callscreen').classList.remove('show'); }
+
+/* ============ settings ============ */
+function setFont(scale){
+  store.set('scale',scale); applyFont();
+  document.querySelectorAll('#fontSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.s===scale));
+}
+function applyFont(){ const sc=store.get('scale',1); document.getElementById('stage').style.zoom=sc;
+  document.querySelectorAll('#fontSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.s===sc)); }
+function cycleFont(){ const steps=[1,1.15,1.32]; const cur=store.get('scale',1);
+  const next=steps[(steps.indexOf(cur)+1)%steps.length]; setFont(next); toast('Μέγεθος: '+(next===1?'Κανονικό':next===1.15?'Μεγάλο':'Πολύ μεγάλο')); }
+function toggleContrast(){ const on=!store.get('contrast',false); store.set('contrast',on); applyContrast(); }
+function applyContrast(){ const on=store.get('contrast',false);
+  document.body.classList.toggle('hc',on); document.getElementById('hcToggle').classList.toggle('on',on); }
+function resetApp(){
+  modal(`<h3>Επαναφορά δεδομένων;</h3>
+    <p style="text-align:center;color:var(--muted);font-weight:600;margin-bottom:18px;">Όλες οι αλλαγές σας θα διαγραφούν.</p>
+    <button class="big-btn btn-coral" style="margin:0;" onclick="doReset()"><span>Ναι, επαναφορά</span></button>
+    <button class="close" onclick="closeModal()">Άκυρο</button>`);
+}
+function doReset(){ try{localStorage.removeItem('mazi');}catch(e){} store.d={}; location.reload(); }
+
+/* ============ navigation ============ */
+const screens={profile:'s-profile',talk:'s-talk',chat:'s-chat',communities:'s-communities',
+  groups:'s-groups',out:'s-out',premium:'s-premium',settings:'s-settings'};
+const subScreens={chat:'talk',groups:'communities',settings:'profile'};
+let currentScreen='profile'; let history=['profile'];
+
+function go(name,ctx){
+  Object.values(screens).forEach(id=>document.getElementById(id).classList.remove('active'));
+  document.getElementById(screens[name]).classList.add('active');
+  currentScreen=name;
+  if(history[history.length-1]!==name) history.push(name);
+
+  const isSub=name in subScreens;
+  document.getElementById('subhead').classList.toggle('hide',!isSub);
+  document.getElementById('topbar').classList.toggle('hide',isSub);
+  if(isSub && ctx){ document.getElementById('subTitle').textContent=ctx.title||''; document.getElementById('subSub').textContent=ctx.sub||''; }
+  if(name==='settings'){ document.getElementById('subTitle').textContent='Ρυθμίσεις'; document.getElementById('subSub').textContent='Προσαρμόστε την εφαρμογή'; }
+
+  const navName=subScreens[name]||name;
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.screen===navName));
+
+  if(name==='communities')renderTiles();
+  if(name==='talk')renderChatList();
+  if(name==='out')renderEx();
+  if(name==='premium')renderPremium();
+  if(name==='profile')renderProfile();
+  if(name!=='chat')document.getElementById('stage').scrollTo({top:0});
+}
+function back(){ history.pop(); const prev=history[history.length-1]||'profile'; go(prev); }
+
+/* ============ modal / toast ============ */
+const ov=document.getElementById('overlay');
+function modal(html){ document.getElementById('modalBox').innerHTML=html; ov.classList.add('show'); }
+function closeModal(){ ov.classList.remove('show'); }
+ov.addEventListener('click',e=>{if(e.target===ov)closeModal();});
+let toastT=null;
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),2200); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+/* ============ create profile ============ */
+const INTERESTS=['🍳 Μαγειρική','✈️ Ταξίδια','📖 Ανάγνωση','🌿 Κηπουρική','🎵 Μουσική','📷 Φωτογραφία','🧵 Ραπτική','🎨 Τέχνη','☕ Καφές & συζήτηση','🚶 Περπάτημα','🎲 Επιτραπέζια','💃 Χορός'];
+const AVCOLORS=['#ef8f63,#e0764a','#7fa98c,#5f8b6f','#6f9fc7,#4d7fab','#7b6bcf,#5e4fb0','#cc6868,#a84e4e','#e0a86b,#c98a45'];
+let newP={name:'',age:'',city:'',about:'',tags:[],avatarColor:AVCOLORS[0]};
+
+function openCreate(){
+  newP={name:'',age:'',city:'',about:'',tags:[],avatarColor:AVCOLORS[0]};
+  ['cName','cAge','cCity','cAbout'].forEach(id=>document.getElementById(id).value='');
+  renderCreateColors(); renderCreateChips(); updateCAv();
+  closeModal();
+  document.getElementById('welcome').classList.remove('show');
+  document.getElementById('create').classList.add('show');
+  document.getElementById('create').scrollTop=0;
+}
+function renderCreateColors(){
+  document.getElementById('createColors').innerHTML=AVCOLORS.map(c=>
+    `<div class="sw ${c===newP.avatarColor?'sel':''}" style="background:linear-gradient(150deg,${c})" onclick="pickColor('${c}')"></div>`).join('');
+}
+function pickColor(c){ newP.avatarColor=c; renderCreateColors(); updateCAv(); }
+function renderCreateChips(){
+  document.getElementById('createChips').innerHTML=INTERESTS.map((t,i)=>
+    `<span class="chip ${newP.tags.includes(t)?'sel':''}" onclick="toggleInterest(${i})">${t}</span>`).join('');
+}
+function toggleInterest(i){ const t=INTERESTS[i]; const k=newP.tags.indexOf(t);
+  if(k>=0)newP.tags.splice(k,1); else newP.tags.push(t); renderCreateChips(); }
+function updateCAv(){
+  const name=document.getElementById('cName').value.trim();
+  const av=document.getElementById('cAv');
+  av.textContent=(name[0]||'?').toUpperCase();
+  av.style.background='linear-gradient(150deg,'+newP.avatarColor+')';
+}
+function submitCreate(){
+  const name=document.getElementById('cName').value.trim();
+  if(!name){ toast('Γράψτε το όνομά σας 🙂'); return; }
+  profile={ name:name,
+    age:document.getElementById('cAge').value.trim()||'—',
+    city:document.getElementById('cCity').value.trim()||'—',
+    about:document.getElementById('cAbout').value.trim()||'Γεια σας! Χαίρομαι που είμαι εδώ.',
+    tags:newP.tags.slice(), avatarColor:newP.avatarColor, created:true };
+  store.set('profile',profile);
+  document.getElementById('create').classList.remove('show');
+  document.getElementById('welcome').classList.remove('show');
+  renderProfile(); go('profile'); toast('Καλωσήρθατε στο ΜΑΖΙ! 🎉');
+}
+function cancelCreate(){
+  document.getElementById('create').classList.remove('show');
+  if(!(profile && profile.created)) document.getElementById('welcome').classList.add('show');
+}
+function loadDemo(){
+  profile=Object.assign({},defProfile,{created:true,avatarColor:'#ef8f63,#e0764a'});
+  store.set('profile',profile);
+  document.getElementById('welcome').classList.remove('show');
+  renderProfile(); go('profile'); toast('Παράδειγμα προφίλ φορτώθηκε 👀');
+}
+
+/* ============ init ============ */
+const hasProfile = !!(profile && profile.created);
+applyFont(); applyContrast(); renderChatList(); renderEx(); renderTiles(); renderPremium(); renderProfile();
+document.getElementById('stG').textContent=Math.max(8,Object.values(store.get('joined',{})).filter(Boolean).length+8);
+if(!hasProfile) document.getElementById('welcome').classList.add('show');
+</script>
+</body>
+</html>

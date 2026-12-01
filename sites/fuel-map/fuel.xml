@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fuelData [
+  <!ELEMENT fuelData (userData, stations)>
+  <!ELEMENT userData (msg)>
+  <!ATTLIST userData
+    lat CDATA #REQUIRED
+    long CDATA #REQUIRED
+    qTimeStamp CDATA #REQUIRED>
+
+  <!ELEMENT msg (#PCDATA)>
+
+  <!ELEMENT stations (station+)>
+  <!ELEMENT station (brand, phones, fuels)>
+  <!ATTLIST station
+    county CDATA #REQUIRED
+    countyID CDATA #REQUIRED
+    municipality CDATA #REQUIRED
+    municipalityID CDATA #REQUIRED
+    dd CDATA #REQUIRED
+    ddID CDATA #REQUIRED
+    address CDATA #REQUIRED
+    companyName CDATA #REQUIRED
+    lat CDATA #REQUIRED
+    long CDATA #REQUIRED
+    distance CDATA #REQUIRED
+    h24 (yes|no) #REQUIRED>
+
+  <!ELEMENT brand (#PCDATA)>
+  <!ATTLIST brand brandID CDATA #REQUIRED>
+
+  <!ELEMENT phones (phone*)>
+  <!ELEMENT phone (#PCDATA)>
+
+  <!ELEMENT fuels (fuel+)>
+  <!ELEMENT fuel EMPTY>
+  <!ATTLIST fuel
+    fuelTypeID CDATA #REQUIRED
+    fuelName CDATA #REQUIRED
+    price CDATA #REQUIRED
+    priceTimeStamp CDATA #REQUIRED>
+]>
+<fuelData>
+<userData lat="—" long="—" qTimeStamp="—">
+    <msg>Καλωσορίσατε στην υπηρεσία αναζήτησης πρατηρίων!</msg>
+  </userData>
+
+  <stations>
+    <station county="Λάρισας" countyID="42" municipality="Λάρισα" municipalityID="4211" dd="Κέντρο" ddID="421101"
+            address="Κύπρου 123" companyName="EKO Λάρισας" lat="39.6400" long="22.4190" distance="2.5" h24="yes">
+      <brand brandID="101">EKO</brand>
+      <phones>
+        <phone>2410555123</phone>
+        <phone>2410555988</phone>
+      </phones>
+      <fuels>
+        <fuel fuelTypeID="1" fuelName="Unleaded 95" price="1.89" priceTimeStamp="2025-04-07T18:00:00" />
+        <fuel fuelTypeID="2" fuelName="Diesel" price="1.67" priceTimeStamp="2025-04-07T18:00:00" />
+      </fuels>
+    </station>
+
+    <station county="Μαγνησίας" countyID="43" municipality="Βόλος" municipalityID="4311" dd="Νέα Ιωνία" ddID="431102"
+            address="Αθηνών 56" companyName="Shell Βόλου" lat="39.3600" long="22.9500" distance="5.2" h24="no">
+      <brand brandID="102">Shell</brand>
+      <phones>
+        <phone>2421044000</phone>
+      </phones>
+      <fuels>
+        <fuel fuelTypeID="1" fuelName="Unleaded 95" price="1.91" priceTimeStamp="2025-04-07T18:00:00" />
+        <fuel fuelTypeID="3" fuelName="LPG" price="0.95" priceTimeStamp="2025-04-07T18:00:00" />
+      </fuels>
+    </station>
+  </stations>
+</fuelData>

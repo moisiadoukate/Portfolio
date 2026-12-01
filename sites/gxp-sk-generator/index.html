@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#0b0e14" />
+<meta name="description" content="GxP SK Generator - Γεννήτρια Συχνοτήτων με sine/square/triangle/sawtooth, βιβλιοθήκη υλικών, save/load και sweep loop" />
+<title>GxP SK Generator</title>
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icons/icon-32.png" type="image/png" sizes="32x32" />
+<link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192" />
+<link rel="apple-touch-icon" href="icons/icon-180.png" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-logo" viewBox="0 0 48 48" fill="none">
+        <defs>
+          <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffdb6b"/>
+            <stop offset="1" stop-color="#f5a524"/>
+          </linearGradient>
+        </defs>
+        <circle cx="24" cy="24" r="22" fill="#12161f" stroke="url(#logoGrad)" stroke-width="2.5"/>
+        <path d="M10 26c2-10 4-14 6-14s3 16 5 16 2-20 4-20 3 20 5 20 3-16 5-16 4 4 6 14" fill="none" stroke="url(#logoGrad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="brand-text">
+        <span class="brand-name">GxP <em>SK</em> Generator</span>
+        <span class="brand-tag">Frequency &amp; Target Library</span>
+      </div>
+    </div>
+    <div class="status" id="statusPill">
+      <span class="dot" id="statusDot"></span>
+      <span id="statusText">Σταματημένο</span>
+    </div>
+  </header>
+
+  <main class="content">
+
+    <!-- Hero readouts -->
+    <section class="hero-cards">
+      <div class="hero-card hero-card--wave">
+        <span class="hero-card-label">ΚΥΜΑΤΟΜΟΡΦΗ</span>
+        <div class="hero-card-value">
+          <svg id="heroWaveIcon" class="hero-wave-icon" viewBox="0 0 40 24"><path d="M1 12c2-9 6-9 9 0s6 9 9 0 6-9 9 0 6 9 9 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+          <span id="heroWaveName">Ημιτονοειδές</span>
+        </div>
+      </div>
+      <div class="hero-card hero-card--freq">
+        <span class="hero-card-label">FREQUENCY</span>
+        <div class="hero-card-value hero-card-value--freq">
+          <span id="freqReadout">0</span><span class="unit">Hz</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scope -->
+    <section class="card scope-card">
+      <canvas id="scope" class="scope"></canvas>
+    </section>
+
+    <!-- Waveform selector -->
+    <section class="card">
+      <h2 class="card-title">Κυματομορφή</h2>
+      <div class="waveform-grid" id="waveformGrid">
+        <button class="wave-btn active" data-wave="sine" type="button">
+          <svg viewBox="0 0 40 24"><path d="M1 12c2-9 6-9 9 0s6 9 9 0 6-9 9 0 6 9 9 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>Ημιτονοειδές</span>
+        </button>
+        <button class="wave-btn" data-wave="square" type="button">
+          <svg viewBox="0 0 40 24"><path d="M1 6h9V18h9V6h9V18h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Τετραγωνικό</span>
+        </button>
+        <button class="wave-btn" data-wave="triangle" type="button">
+          <svg viewBox="0 0 40 24"><path d="M1 18l4.5-12 4.5 12 4.5-12 4.5 12 4.5-12 4.5 12 4.5-12 4.5 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Τριγωνικό</span>
+        </button>
+        <button class="wave-btn" data-wave="sawtooth" type="button">
+          <svg viewBox="0 0 40 24"><path d="M1 18V6l9 12V6l9 12V6l9 12V6l9 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Πριονωτό</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Frequency control -->
+    <section class="card">
+      <h2 class="card-title">Συχνότητα</h2>
+
+      <div class="freq-input-row">
+        <input type="text" id="freqNumber" inputmode="decimal" value="440" autocomplete="off" />
+        <span class="hz-label">Hz</span>
+      </div>
+
+      <div class="quick-freqs" id="quickFreqs">
+        <button type="button" data-f="20">20</button>
+        <button type="button" data-f="100">100</button>
+        <button type="button" data-f="440">440</button>
+        <button type="button" data-f="1000">1k</button>
+        <button type="button" data-f="10000">10k</button>
+        <button type="button" data-f="20000">20k</button>
+        <button type="button" data-f="50000">50k</button>
+        <button type="button" data-f="100000">100k</button>
+      </div>
+      <p class="hint" id="rangeHint"></p>
+    </section>
+
+    <!-- Volume -->
+    <section class="card">
+      <h2 class="card-title">Ένταση</h2>
+      <div class="volume-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M3 9v6h4l5 5V4L7 9H3z"/></svg>
+        <input type="range" id="volumeSlider" min="0" max="100" step="1" value="35" class="slider" />
+        <span id="volumeValue" class="vol-value">35%</span>
+      </div>
+    </section>
+
+    <!-- Materials library -->
+    <section class="card">
+      <h2 class="card-title">Βιβλιοθήκη Υλικών</h2>
+      <div class="quick-access" id="quickAccess"></div>
+      <div class="material-list-header">ΛΙΣΤΑ 34 ΥΛΙΚΩΝ / ΣΤΟΧΩΝ</div>
+      <div class="material-groups" id="materialGroups"></div>
+    </section>
+
+    <!-- Save / Load / Info -->
+    <section class="card">
+      <h2 class="card-title">Ρύθμιση</h2>
+      <p class="hint">Αποθήκευσε την τρέχουσα ρύθμιση (συχνότητα, κυματομορφή, sweep) και φόρτωσέ την όποτε θες.</p>
+      <div class="action-row">
+        <button type="button" id="infoBtn" class="action-btn action-btn--info">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16.5"/><circle cx="12" cy="7.5" r="0.9" fill="currentColor" stroke="none"/></svg>
+          <span>INFO</span>
+        </button>
+        <button type="button" id="saveBtn" class="action-btn action-btn--save">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v6h8V4"/><path d="M8 14h8v6H8z"/></svg>
+          <span>SAVE</span>
+        </button>
+        <button type="button" id="loadBtn" class="action-btn action-btn--load">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg>
+          <span>LOAD</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Loop / Sweep -->
+    <section class="card">
+      <div class="card-title-row">
+        <h2 class="card-title">Λούπα Εύρους (Sweep)</h2>
+        <label class="switch">
+          <input type="checkbox" id="loopToggle" />
+          <span class="switch-track"><span class="switch-thumb"></span></span>
+        </label>
+      </div>
+
+      <div class="loop-fields" id="loopFields">
+        <div class="loop-row">
+          <label>Από (Hz)</label>
+          <input type="number" id="loopFrom" min="0" max="100000" value="200" />
+        </div>
+        <div class="loop-row">
+          <label>Έως (Hz)</label>
+          <input type="number" id="loopTo" min="0" max="100000" value="2000" />
+        </div>
+        <div class="loop-row">
+          <label>Διάρκεια σάρωσης (δευτ.)</label>
+          <input type="number" id="loopDuration" min="0.2" max="120" step="0.1" value="4" />
+        </div>
+        <div class="loop-row loop-row-inline">
+          <label for="loopMode">Τύπος σάρωσης</label>
+          <select id="loopMode">
+            <option value="pingpong">Πάνω-Κάτω (ping-pong)</option>
+            <option value="up">Πάντα προς τα πάνω</option>
+          </select>
+        </div>
+        <div class="loop-row loop-row-inline">
+          <label for="loopScale">Κλίμακα</label>
+          <select id="loopScale">
+            <option value="linear">Γραμμική</option>
+            <option value="log">Λογαριθμική</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ground discharge -->
+    <section class="card">
+      <h2 class="card-title">Αποφόρτιση Εδάφους</h2>
+      <div class="ground-progress" id="groundProgress" hidden>
+        <div class="ground-progress-bar"><div class="ground-progress-fill" id="groundProgressFill"></div></div>
+        <div class="ground-progress-label" id="groundProgressLabel">0 Hz</div>
+      </div>
+      <button type="button" id="groundDischargeBtn" class="ground-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v7"/><path d="M5 13a7 7 0 0 1 14 0"/><path d="M2 20h20"/><path d="M6 20v-3M12 20v-5M18 20v-3"/></svg>
+        <span>ΑΠΟΦΟΡΤΙΣΗ ΕΔΑΦΟΥΣ</span>
+      </button>
+    </section>
+
+  </main>
+
+  <footer class="controlbar">
+    <button type="button" id="startBtn" class="run-btn run-btn--start">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      <span>START</span>
+    </button>
+    <button type="button" id="stopBtn" class="run-btn run-btn--stop">
+      <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+      <span>STOP</span>
+    </button>
+  </footer>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="ground-ready-overlay" id="groundReadyOverlay" hidden>
+  <div class="ground-ready-card">
+    <div class="ground-ready-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12l6 6L20 6"/></svg>
+    </div>
+    <h2>GROUND IS READY</h2>
+    <button type="button" id="groundReadyClose" class="ground-ready-close">OK</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="infoModal" hidden>
+  <div class="modal-card">
+    <button type="button" class="modal-close" id="infoModalClose" aria-label="Κλείσιμο">&times;</button>
+    <div class="modal-brand">
+      <svg class="modal-logo" viewBox="0 0 48 48" fill="none">
+        <circle cx="24" cy="24" r="22" fill="#12161f" stroke="url(#logoGrad)" stroke-width="2.5"/>
+        <path d="M10 26c2-10 4-14 6-14s3 16 5 16 2-20 4-20 3 20 5 20 3-16 5-16 4 4 6 14" fill="none" stroke="url(#logoGrad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <h3>GxP <em>SK</em> Generator</h3>
+    </div>
+    <p>Γεννήτρια συχνοτήτων με ημιτονοειδές, τετραγωνικό, τριγωνικό και πριονωτό κύμα, ρυθμιζόμενη από 0 έως 100.000 Hz.</p>
+    <ul>
+      <li>Βιβλιοθήκη 34 έτοιμων υλικών/στόχων με μία επιλογή</li>
+      <li>Λούπα εύρους (sweep) ανάμεσα σε δύο συχνότητες</li>
+      <li>Αποθήκευση/φόρτωση ρύθμισης με SAVE / LOAD</li>
+      <li>Λειτουργεί πλήρως offline μετά την πρώτη φόρτωση</li>
+    </ul>
+    <span class="modal-version">Έκδοση 1.0</span>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

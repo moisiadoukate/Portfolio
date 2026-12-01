@@ -1,0 +1,75 @@
+{
+  "fuelData": {
+    "userData": {
+      "msg": "Καλωσορίσατε στην υπηρεσία αναζήτησης πρατηρίων!"
+    },
+    "stations": [
+      {
+        "county": "Λάρισας",
+        "countyID": "42",
+        "municipality": "Λάρισα",
+        "municipalityID": "4211",
+        "dd": "Κέντρο",
+        "ddID": "421101",
+        "address": "Κύπρου 123",
+        "companyName": "EKO Λάρισας",
+        "lat": "39.6400",
+        "long": "22.4190",
+        "distance": "2.5",
+        "h24": "yes",
+        "brand": {
+          "brandID": "101",
+          "name": "EKO"
+        },
+        "phone": ["2410555123", "2410555988"],
+        "fuels": [
+          {
+            "fuelTypeID": "1",
+            "fuelName": "Unleaded 95",
+            "price": "1.89",
+            "priceTimeStamp": "2025-04-07T18:00:00"
+          },
+          {
+            "fuelTypeID": "2",
+            "fuelName": "Diesel",
+            "price": "1.67",
+            "priceTimeStamp": "2025-04-07T18:00:00"
+          }
+        ]
+      },
+      {
+        "county": "Μαγνησίας",
+        "countyID": "43",
+        "municipality": "Βόλος",
+        "municipalityID": "4311",
+        "dd": "Νέα Ιωνία",
+        "ddID": "431102",
+        "address": "Αθηνών 56",
+        "companyName": "Shell Βόλου",
+        "lat": "39.3600",
+        "long": "22.9500",
+        "distance": "5.2",
+        "h24": "no",
+        "brand": {
+          "brandID": "102",
+          "name": "Shell"
+        },
+        "phone": ["2421044000"],
+        "fuels": [
+          {
+            "fuelTypeID": "1",
+            "fuelName": "Unleaded 95",
+            "price": "1.91",
+            "priceTimeStamp": "2025-04-07T18:00:00"
+          },
+          {
+            "fuelTypeID": "3",
+            "fuelName": "LPG",
+            "price": "0.95",
+            "priceTimeStamp": "2025-04-07T18:00:00"
+          }
+        ]
+      }
+    ]
+  }
+}

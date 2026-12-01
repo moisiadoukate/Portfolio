@@ -1,0 +1,53 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #121212;
+    color: #E0E0E0;
+}
+
+h1 {
+    color: #FFFFFF;
+}
+
+.site-header {
+    background-color: #1E1E1E;
+    padding: 20px;
+    text-align: center;
+    border-radius: 5px;
+}
+
+.theme-switcher {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #444;
+    color: white;
+    border: 2px solid #888;
+    padding: 8px 15px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 20px;
+    transition: background 0.3s, color 0.3s;
+    z-index: 1000;
+}
+
+.theme-switcher:hover {
+    background: #666;
+    color: #FFF;
+}
+
+/* Navigation Bar */
+.navbar {
+    background-color: #1E1E1E;
+    color: white;
+    padding: 15px 0;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(255, 255, 255, 0.1);
+}
+
+.nav-links a {
+    color: #E0E0E0;
+}
+
+.nav-links a:hover {
+    color: #A2E3C4;
+}

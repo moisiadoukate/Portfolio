@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Αικατερίνη Μωυσιάδου — Portfolio</title>
+<meta name="description" content="Portfolio web projects της Αικατερίνης Μωυσιάδου: websites, web apps και PHP/Laravel εφαρμογές.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f6f3; --surface:#ffffff; --text:#1c1b19; --muted:#6b6862; --line:#e6e3dc;
+    --accent:#3b5bdb; --accent-soft:#eef1fd; --tag:#f1efe9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#121212; --surface:#1b1b1d; --text:#ececea; --muted:#a2a09a; --line:#2c2c2f;
+      --accent:#8ea2ff; --accent-soft:#20253a; --tag:#26262a;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+  header{padding:72px 0 40px}
+  .eyebrow{color:var(--accent);font-weight:600;font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin:0 0 10px}
+  h1{font-size:clamp(32px,5vw,48px);line-height:1.1;margin:0 0 16px;letter-spacing:-.02em}
+  .lead{font-size:18px;color:var(--muted);max-width:620px;margin:0 0 24px}
+  .links{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);text-decoration:none;font-weight:500;font-size:15px}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  h2{font-size:22px;margin:48px 0 6px;letter-spacing:-.01em}
+  .section-note{color:var(--muted);margin:0 0 20px;font-size:15px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s,transform .15s}
+  .card:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .card h3{margin:0;font-size:18px}
+  .card p{margin:0;color:var(--muted);font-size:15px;flex:1}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{background:var(--tag);border-radius:999px;padding:3px 10px;font-size:12.5px;color:var(--muted)}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+  .actions a{font-size:14px;font-weight:600;text-decoration:none;color:var(--accent)}
+  .actions a:hover{text-decoration:underline}
+  .badge{align-self:flex-start;font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:6px}
+  footer{padding:56px 0 40px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Web Developer</p>
+    <h1>Αικατερίνη Μωυσιάδου</h1>
+    <p class="lead">Websites και web εφαρμογές που έχω φτιάξει, από sites για πραγματικές επιχειρήσεις μέχρι εφαρμογές με PHP, Laravel και JavaScript.</p>
+    <div class="links">
+      <a class="btn primary" href="#projects">Δες τα projects</a>
+      <a class="btn" href="https://github.com/moisiadoukate" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <main id="projects">
+    <h2>Websites για επιχειρήσεις</h2>
+    <p class="section-note">Sites που ανοίγουν live.</p>
+    <div class="grid">
+      <article class="card">
+        <span class="badge">Επιχείρηση</span>
+        <h3>Καφεκοπτείο Διαμαντόπουλος</h3>
+        <p>Site για καφεκοπτείο στα Γιαννιτσά που λειτουργεί από το 1959. Παρουσιάζει την ιστορία, τις κατηγορίες προϊόντων, το κατάστημα και τα στοιχεία επικοινωνίας, και προσαρμόζεται σε κινητό.</p>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Responsive</span></div>
+        <div class="actions"><a href="sites/diamantopoulos/">Δες το live →</a><a href="https://github.com/moisiadoukate/portfolio/tree/main/code/diamcoffee-wp-theme" target="_blank" rel="noopener">WordPress θέμα (κώδικας)</a></div>
+      </article>
+      <article class="card">
+        <span class="badge">Επιχείρηση</span>
+        <h3>Desky</h3>
+        <p>Site για υπηρεσία τηλεφωνικού κέντρου και γραμματειακής υποστήριξης. Έχει 5 σελίδες, ελληνική και αγγλική έκδοση, διαγράμματα με animation και φόρμα επικοινωνίας σε PHP.</p>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">PHP</span><span class="tag">ΕΛ / EN</span></div>
+        <div class="actions"><a href="sites/desky/">Δες το live →</a></div>
+      </article>
+      <article class="card">
+        <span class="badge">Κοινωνικό project</span>
+        <h3>ΜΑΖΙ — Ποτέ μόνοι</h3>
+        <p>Ένας ζεστός ψηφιακός χώρος για να βρίσκει κανείς παρέα και να μιλάει, με ρυθμίσεις προσβασιμότητας όπως μεγαλύτερα γράμματα.</p>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Accessibility</span></div>
+        <div class="actions"><a href="sites/mazi/">Δες το live →</a></div>
+      </article>
+    </div>
+
+    <h2>Web εφαρμογές</h2>
+    <p class="section-note">Εφαρμογές που τρέχουν στον browser.</p>
+    <div class="grid">
+      <article class="card">
+        <span class="badge">PWA</span>
+        <h3>GxP SK Generator</h3>
+        <p>Γεννήτρια συχνοτήτων με κυματομορφές sine, square, triangle και sawtooth, βιβλιοθήκη υλικών, presets και sweep loop από 0 έως 100.000 Hz. Εγκαθίσταται σαν εφαρμογή και δουλεύει και offline.</p>
+        <div class="tags"><span class="tag">JavaScript</span><span class="tag">Web Audio API</span><span class="tag">Service Worker</span></div>
+        <div class="actions"><a href="sites/gxp-sk-generator/">Άνοιξε την εφαρμογή →</a><a href="https://github.com/moisiadoukate/Sk-freq-gen" target="_blank" rel="noopener">Κώδικας</a></div>
+      </article>
+      <article class="card">
+        <span class="badge">Πανεπιστήμιο</span>
+        <h3>Fuel Map — Πρατήρια Καυσίμων</h3>
+        <p>Αναζήτηση πρατηρίων καυσίμων. Διαβάζει δεδομένα σε μορφή XML ή JSON και βρίσκει τα πρατήρια με βάση τη θέση του χρήστη (geolocation).</p>
+        <div class="tags"><span class="tag">JavaScript</span><span class="tag">JSON</span><span class="tag">XML</span><span class="tag">Geolocation</span></div>
+        <div class="actions"><a href="sites/fuel-map/">Δες το live →</a></div>
+      </article>
+      <article class="card">
+        <span class="badge">Mini project</span>
+        <h3>Robot Grid Simulation</h3>
+        <p>Παιχνίδι όπου ο χρήστης καθοδηγεί ένα ρομπότ μέσα σε πλέγμα.</p>
+        <div class="tags"><span class="tag">JavaScript</span><span class="tag">DOM</span></div>
+        <div class="actions"><a href="sites/robot-grid/">Δες το live →</a></div>
+      </article>
+      <article class="card">
+        <span class="badge">Mini project</span>
+        <h3>Mini E-Shop</h3>
+        <p>Απλό ηλεκτρονικό κατάστημα με κατάλογο προϊόντων, φτιαγμένο με Bootstrap.</p>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">Bootstrap</span></div>
+        <div class="actions"><a href="sites/mini-eshop/">Δες το live →</a></div>
+      </article>
+      <article class="card">
+        <span class="badge">Πανεπιστήμιο</span>
+        <h3>Audi Fan Page</h3>
+        <p>Site με πολλές σελίδες για τη μάρκα Audi: ιστορία, σειρές μοντέλων (A, Q, RS, e-tron) και επιδόσεις.</p>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span></div>
+        <div class="actions"><a href="sites/audi/">Δες το live →</a></div>
+      </article>
+    </div>
+
+    <h2>Backend projects</h2>
+    <p class="section-note">Χρειάζονται PHP server και βάση δεδομένων, οπότε εδώ υπάρχει μόνο ο κώδικας.</p>
+    <div class="grid">
+      <article class="card">
+        <span class="badge">Full-stack</span>
+        <h3>Laravel E-Shop</h3>
+        <p>Ηλεκτρονικό κατάστημα σε Laravel με Tailwind CSS και Vite.</p>
+        <div class="tags"><span class="tag">Laravel</span><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">Tailwind</span></div>
+        <div class="actions"><a href="https://github.com/moisiadoukate/portfolio/tree/main/code/laravel-eshop" target="_blank" rel="noopener">Δες τον κώδικα →</a></div>
+      </article>
+      <article class="card">
+        <span class="badge">Full-stack</span>
+        <h3>Web Villas</h3>
+        <p>Πλατφόρμα για ενοικίαση βιλών. Έχει εγγραφή και ενεργοποίηση λογαριασμού, login, καταχώριση και επεξεργασία βιλών, ανέβασμα φωτογραφιών, αναζήτηση και επιλογή θέματος εμφάνισης (light, dark κ.ά.).</p>
+        <div class="tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">PDO</span><span class="tag">JavaScript</span></div>
+        <div class="actions"><a href="https://github.com/moisiadoukate/portfolio/tree/main/code/webvillas" target="_blank" rel="noopener">Δες τον κώδικα →</a><a href="code/webvillas/webvillas.pdf" target="_blank" rel="noopener">Τεκμηρίωση (PDF)</a></div>
+      </article>
+      <article class="card">
+        <span class="badge">WordPress</span>
+        <h3>Diamcoffee — WordPress θέμα</h3>
+        <p>Δικό μου θέμα WordPress για το Καφεκοπτείο Διαμαντόπουλος. Υποστηρίζει πλήρως το WooCommerce (καλάθι, ταμείο, πληρωμές, λογαριασμό πελάτη).</p>
+        <div class="tags"><span class="tag">WordPress</span><span class="tag">WooCommerce</span><span class="tag">PHP</span></div>
+        <div class="actions"><a href="https://github.com/moisiadoukate/portfolio/tree/main/code/diamcoffee-wp-theme" target="_blank" rel="noopener">Δες τον κώδικα →</a></div>
+      </article>
+    </div>
+  </main>
+
+  <footer>© <span id="y"></span> Αικατερίνη Μωυσιάδου</footer>
+</div>
+<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+</body>
+</html>

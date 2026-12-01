@@ -1,0 +1,20 @@
+# Ενεργοποίηση Rewrite Engine
+Options +FollowSymLinks
+RewriteEngine On
+
+# Αν το αρχείο ή ο φάκελος υπάρχει, μην κάνεις rewrite
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Οδήγηση όλων των αιτημάτων στο index.php
+RewriteRule . index.php [L]
+
+# Επιτρέψτε την πρόσβαση σε όλα τα αρχεία
+<FilesMatch ".*">
+    Order allow,deny
+    Allow from all
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header set Access-Control-Allow-Origin "*"
+</IfModule>

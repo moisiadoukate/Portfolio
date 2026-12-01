@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Robot Grid Simulation</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 0;
+      padding: 20px;
+    }
+
+    #grid {
+      display: grid;
+      grid-template-columns: repeat(10, 40px);
+      grid-template-rows: repeat(10, 40px);
+      gap: 2px;
+      margin-bottom: 20px;
+    }
+
+    .cell {
+      width: 40px;
+      height: 40px;
+      background-color: #f0f0f0;
+      border: 1px solid #ccc;
+      position: relative;
+    }
+
+    .robot {
+      background-color: royalblue;
+    }
+
+    .robot::after {
+      content: '▲';
+      display: block;
+      text-align: center;
+      font-size: 24px;
+      color: white;
+      transform: rotate(var(--direction-deg, 0deg));
+    }
+
+    .goal {
+      background-color: gold;
+    }
+
+    .obstacle {
+      background-color: crimson;
+    }
+
+    button {
+      margin: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Καθοδήγησε το Ρομπότ!</h1>
+  <div id="grid"></div>
+  <div>
+    <button onclick="moveForward()">Move Forward</button>
+    <button onclick="turnLeft()">Turn Left</button>
+    <button onclick="turnRight()">Turn Right</button>
+    <button onclick="resetRobot()">Reset</button>
+  </div>
+
+  <script>
+    const gridSize = 10;
+    const grid = document.getElementById('grid');
+    const directions = ['up', 'right', 'down', 'left'];
+    let robotDirection = 1; // 0: up, 1: right, 2: down, 3: left
+    let robotX = 0, robotY = 9;
+    const goal = { x: 9, y: 0 };
+    const obstacles = [];
+    const cells = [];
+
+    function createGrid() {
+      grid.innerHTML = '';
+      cells.length = 0;
+      for (let y = 0; y < gridSize; y++) {
+        for (let x = 0; x < gridSize; x++) {
+          const cell = document.createElement('div');
+          cell.classList.add('cell');
+          grid.appendChild(cell);
+          cells.push(cell);
+        }
+      }
+      render();
+    }
+
+    function getIndex(x, y) {
+      return y * gridSize + x;
+    }
+
+    function render() {
+      cells.forEach(cell => {
+        cell.className = 'cell';
+        cell.style.setProperty('--direction-deg', '0deg');
+      });
+
+      obstacles.forEach(obs => cells[getIndex(obs.x, obs.y)].classList.add('obstacle'));
+      cells[getIndex(goal.x, goal.y)].classList.add('goal');
+
+      const robotCell = cells[getIndex(robotX, robotY)];
+      robotCell.classList.add('robot');
+
+      const directionsDeg = [0, 90, 180, 270];
+      robotCell.style.setProperty('--direction-deg', directionsDeg[robotDirection] + 'deg');
+    }
+
+    function moveForward() {
+      let newX = robotX;
+      let newY = robotY;
+
+      if (robotDirection === 0) newY--;
+      if (robotDirection === 1) newX++;
+      if (robotDirection === 2) newY++;
+      if (robotDirection === 3) newX--;
+
+      if (newX >= 0 && newX < gridSize && newY >= 0 && newY < gridSize) {
+        if (obstacles.some(obs => obs.x === newX && obs.y === newY)) {
+          robotX = newX;
+          robotY = newY;
+          render();
+          setTimeout(() => {
+            alert("💥 Το ρομπότ έπεσε σε εμπόδιο! Παιχνίδι Τέλος.");
+            resetRobot();
+          }, 100);
+          return;
+        }
+
+        robotX = newX;
+        robotY = newY;
+      }
+
+      render();
+      checkGoal();
+    }
+
+    function turnLeft() {
+      robotDirection = (robotDirection + 3) % 4;
+      render();
+    }
+
+    function turnRight() {
+      robotDirection = (robotDirection + 1) % 4;
+      render();
+    }
+
+    function resetRobot() {
+      robotX = 0;
+      robotY = 9;
+      robotDirection = 1;
+      randomizeObstacles();
+      render();
+    }
+
+    function randomizeObstacles() {
+      obstacles.length = 0;
+      while (obstacles.length < 6) {
+        const x = Math.floor(Math.random() * gridSize);
+        const y = Math.floor(Math.random() * gridSize);
+
+        const isDuplicate = obstacles.some(obs => obs.x === x && obs.y === y);
+        const isRobot = (x === robotX && y === robotY);
+        const isGoal = (x === goal.x && y === goal.y);
+
+        if (!isDuplicate && !isRobot && !isGoal) {
+          obstacles.push({ x, y });
+        }
+      }
+    }
+
+    function checkGoal() {
+      if (robotX === goal.x && robotY === goal.y) {
+        setTimeout(() => {
+          alert("🎉 Συγχαρητήρια! Το ρομπότ έφτασε στον στόχο! Πάτησε reset για νέα προσπάθεια!");
+        }, 100);
+      }
+    }
+
+    // Αρχικοποίηση
+    randomizeObstacles();
+    createGrid();
+  </script>
+</body>
+</html>
